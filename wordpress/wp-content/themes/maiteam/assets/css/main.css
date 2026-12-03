@@ -1422,24 +1422,81 @@ body.admin-bar .mai-header {
     body.admin-bar .mai-header {
         top: 46px;
     }
+
+    body.admin-bar .mai-logo {
+        top: 62px;
+    }
 }
 
 .mai-header-container {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
     align-items: center;
     gap: 24px;
 }
 
 .mai-logo {
+    position: fixed;
+    top: 22px;
+    left: 32px;
+    z-index: 50001;
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
     color: #fff;
     text-decoration: none;
-    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.52em;
-    text-transform: uppercase;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: -0.075em;
+    line-height: 0.85;
     white-space: nowrap;
+}
+
+body.admin-bar .mai-logo {
+    top: 54px;
+}
+
+.mai-logo.is-holding {
+    pointer-events: none;
+}
+
+.mai-logo-sizer {
+    display: none;
+}
+
+body.has-cover .mai-logo-sizer {
+    display: inline;
+    visibility: hidden;
+}
+
+.mai-wordmark {
+    display: inline-flex;
+    align-items: center;
+    color: #fff;
+    font-family: inherit;
+    font-weight: inherit;
+    font-size: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+}
+
+.mai-wordmark .mt-word-left,
+.mai-wordmark .mt-word-right {
+    display: inline-block;
+}
+
+.mai-wordmark .mt-word-left,
+.mai-wordmark .mt-word-right {
+    color: #fff;
+    background: transparent;
+    padding: 0 0.02em;
+}
+
+body.has-cover .mai-wordmark.is-docked {
+    position: absolute;
+    left: 0;
+    top: 0;
 }
 
 .mai-navigation {
@@ -1501,17 +1558,18 @@ body.admin-bar .mai-header {
     }
 
     .mai-logo {
-        letter-spacing: 0.24em;
-        font-size: 10px;
+        top: 16px;
+        left: 16px;
+        font-size: 18px;
     }
 
     .mai-header-container {
-        align-items: flex-start;
+        align-items: center;
     }
 
     .mai-navigation {
         flex-wrap: wrap;
-        justify-content: flex-end;
+        justify-content: flex-start;
         gap: 8px 14px;
         max-width: 230px;
     }

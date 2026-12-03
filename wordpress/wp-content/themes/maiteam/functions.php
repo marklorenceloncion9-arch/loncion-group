@@ -16,21 +16,21 @@ function maiteam_enqueue_assets() {
         'maiteam-main',
         get_template_directory_uri() . '/assets/css/main.css',
         array('maiteam-fonts'),
-        '7.65'
+        '7.69'
     );
 
     wp_enqueue_style(
         'maiteam-cover',
         get_template_directory_uri() . '/assets/css/intro-cover.css',
         array('maiteam-main'),
-        '2.1'
+        '4.5'
     );
 
     wp_enqueue_script(
         'maiteam-cover',
         get_template_directory_uri() . '/assets/js/intro-cover.js',
         array(),
-        '2.0',
+        '3.7',
         true
     );
 

@@ -25,10 +25,6 @@ $contact_href = $is_member ? home_url('/#contact') : '#contact';
 
     <div class="mai-header-container">
 
-        <a href="<?php echo esc_url($home_href); ?>" class="mai-logo">
-            MAITEAM PORTFOLIO
-        </a>
-
         <nav class="mai-navigation" aria-label="Primary">
             <a href="<?php echo esc_url($home_href); ?>"<?php echo $is_member ? '' : ' class="is-active"'; ?>>Home</a>
             <a href="<?php echo esc_url($about_href); ?>">About Us</a>
@@ -36,6 +32,11 @@ $contact_href = $is_member ? home_url('/#contact') : '#contact';
             <a href="<?php echo esc_url($languages_href); ?>">Languages</a>
             <a href="<?php echo esc_url($contact_href); ?>">Contact</a>
         </nav>
+
+        <a href="<?php echo esc_url($home_href); ?>" class="mai-logo" id="mai-logo" aria-label="MAITEAM">
+            <span class="mai-logo-sizer" aria-hidden="true">MAITEAM</span>
+            <span class="mai-wordmark" id="mai-wordmark"><span class="mt-word-left">MAI</span><span class="mt-word-right">TEAM</span></span>
+        </a>
 
     </div>
 
