@@ -1,3 +1,8 @@
+/* keep the page width the same whether the page is locked or not,
+   so nothing shifts when the scrollbar comes back */
+   html {
+    scrollbar-gutter: stable;
+}
 
 #maiteam-cover {
     position: fixed;
@@ -8,12 +13,36 @@
     z-index: 999999;
     overflow: hidden;
     background: #000;
-    transform: translate3d(0, 0, 0);
-    will-change: transform;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+    transition: background-color .8s ease, opacity .5s ease, visibility 0s linear 0s;
 }
 
+/* the word flies up into the header, the black fades away */
+#maiteam-cover.is-flying {
+    background-color: transparent;
+}
+
+#maiteam-cover.is-gone {
+    opacity: 0;
+    visibility: hidden;
+    transition: background-color .8s ease, opacity .5s ease, visibility 0s linear .5s;
+}
+
+/* ---------- loader ---------- */
 #maiteam-loader {
-    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    color: #fff;
+    transition: opacity .6s ease, visibility .6s ease;
 }
 
 #maiteam-loader.done {
@@ -62,150 +91,575 @@
     to { transform: translateX(300%); }
 }
 
-.mt-half {
-    position: absolute;
-    top: 0;
-    width: 50%;
-    height: 100%;
-    transition: transform 1.15s cubic-bezier(.77, 0, .18, 1);
+/* ---------- bouncing hat intro ---------- */
+.mt-stage {
+    position: relative;
+    z-index: 3;
+    display: inline-block;
+    font-size: clamp(46px, 15.5vw, 190px);
+    padding-top: calc(var(--mt-hat-h, 70px) + 50px);
+    margin-top: calc(-1 * (var(--mt-hat-h, 70px) + 50px)); /* keeps MAITEAM dead centre */
+    transition: transform 1s cubic-bezier(.77, 0, .18, 1);
 }
 
-.mt-half-white {
-    left: 0;
-    background: #000;
-    transform: translateX(-100%);
-}
-
-.mt-half-black {
-    right: 0;
-    background: #000;
-    transform: translateX(100%);
-}
-
-#maiteam-cover.intro-start .mt-half-white,
-#maiteam-cover.intro-start .mt-half-black {
-    transform: translateX(0);
-}
-
-.mai-wordmark.is-flying {
-    position: fixed;
-    left: 0;
-    top: 0;
-    z-index: 1000001;
+.mt-word {
     display: flex;
-    flex-direction: row;
-    align-items: center;
-    margin: 0;
-    pointer-events: none;
-    white-space: nowrap;
-    will-change: transform, font-size;
     font-family: Arial, Helvetica, sans-serif;
+    font-size: 1em;
     font-weight: 900;
-    letter-spacing: -.065em;
-    line-height: .85;
-    opacity: 1;
+    letter-spacing: -.06em;
+    line-height: .9;
+    user-select: none;
 }
 
-.mai-wordmark.is-flying .mt-word-left,
-.mai-wordmark.is-flying .mt-word-right {
-    color: #08080a;
-    background: transparent;
-    padding: 0;
-    transition: color .5s ease, text-shadow .5s ease;
+.mt-word span {
+    display: block;
+    color: #2b2b2b;
+    transition: color .18s ease;
 }
 
-.mai-wordmark.is-flying.is-lit .mt-word-left,
-.mai-wordmark.is-flying.is-lit .mt-word-right {
+.mt-word span.is-lit {
     color: #fff;
-    text-shadow: 0 0 40px rgba(255, 255, 255, .3);
 }
 
+.mt-word span.is-hit {
+    animation: mtPress .32s ease-out;
+}
 
-.mt-lamp {
+@keyframes mtPress {
+    0%   { transform: translateY(0); }
+    35%  { transform: translateY(.06em) scaleY(.95); }
+    100% { transform: translateY(0); }
+}
+
+.mt-hat {
     position: absolute;
-    z-index: 6;
-    top: 50%;
-    right: 6vw;
-    width: min(500px, 42vw);
-    aspect-ratio: 400 / 370;
-    transform: translateY(-50%);
+    left: 0;
+    top: 0;
+    width: var(--mt-hat-w, 120px);
+    opacity: 0;
     pointer-events: none;
+    transform-origin: 50% 100%;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .7));
 }
 
-.mt-lamp-svg {
-    position: absolute;
-    inset: 0;
+.mt-hat svg {
+    display: block;
     width: 100%;
-    height: 100%;
+    height: auto;
     overflow: visible;
 }
 
-.mt-lamp-head {
-    transform-box: view-box;
-    transform-origin: 44.25% 15.68%;
-    transform: rotate(-22deg);
-    transition: transform .9s cubic-bezier(.34, 1.25, .4, 1);
-}
-
-.mt-lamp.is-lit .mt-lamp-head {
-    transform: rotate(0deg);
-}
-
-.mt-lamp-beam,
-.mt-lamp-glow {
+/* ---------- "WE ARE" ---------- */
+.mt-weare {
+    position: absolute;
+    left: .02em;
+    top: calc(var(--mt-hat-h, 70px) + 50px - 1.3em);
+    color: #fff;
+    font: 900 .26em Arial, Helvetica, sans-serif;
+    letter-spacing: .02em;
+    line-height: 1;
     opacity: 0;
-    transition: opacity .45s ease;
+    transform: translateY(12px);
+    transition: opacity .5s ease, transform .5s ease;
 }
 
-.mt-lamp.is-lit .mt-lamp-beam,
-.mt-lamp.is-lit .mt-lamp-glow {
+.mt-weare.is-on {
+    opacity: 1;
+    transform: none;
+}
+
+/* ---------- photo backgrounds, one per word ---------- */
+.mt-bgs {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    transition: opacity .8s ease;
+}
+
+.mt-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: left center; /* same crop as the home hero */
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity .8s ease;
+}
+
+.mt-bg.is-on {
     opacity: 1;
 }
 
-#mt-lamp-switch {
+/* same dark gradient as the home hero, plus a little extra for the white words */
+.mt-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(rgba(0, 0, 0, .22), rgba(0, 0, 0, .22)),
+        linear-gradient(90deg, rgba(0, 0, 0, .12) 0%, rgba(0, 0, 0, .28) 42%, rgba(0, 0, 0, .72) 100%);
+}
+
+#maiteam-cover.is-flying .mt-bgs {
+    opacity: 0;
+}
+
+@media (max-width: 800px) {
+    .mt-bg {
+        background-position: center top;
+    }
+
+    .mt-bg::after {
+        background:
+            linear-gradient(rgba(0, 0, 0, .18), rgba(0, 0, 0, .18)),
+            linear-gradient(180deg, rgba(0, 0, 0, .7) 0%, rgba(0, 0, 0, .25) 100%);
+    }
+}
+
+/* ---------- big words: creativity / innovation / excellence ---------- */
+.mt-words {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.mt-big {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(40%);
+    transition: transform .7s cubic-bezier(.2, .9, .2, 1), opacity .5s ease;
+}
+
+.mt-big.is-active {
+    opacity: 1;
+    transform: none;
+}
+
+.mt-big.is-past {
+    opacity: 0;
+    transform: translateY(-40%);
+}
+
+.mt-big.is-settle {
+    transform: none;
+}
+
+/* the last screen shows "AND" on top of "EXCELLENCE" */
+.mt-words {
+    --mt-fs: min(11.5vw, 150px);
+}
+
+.mt-big.is-and {
+    padding-bottom: calc(var(--mt-fs) * 1.08);
+}
+
+.mt-big.is-ex {
+    padding-top: calc(var(--mt-fs) * 1.08);
+    transition-delay: .12s, .12s;
+}
+
+.mt-big.is-ex.is-settle,
+.mt-big.is-ex.is-past {
+    transition-delay: 0s, 0s;
+}
+
+/* same look as the hero heading so the words can land exactly in place */
+.mt-big-text {
+    display: block;
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+    font-size: var(--mt-fs, min(11.5vw, 150px));
+    font-weight: 600;
+    letter-spacing: .04em;
+    line-height: 1.08;
+    white-space: nowrap;
+    color: #fff;
+    text-shadow: 0 2px 26px rgba(0, 0, 0, .5);
+    transition: transform 1s cubic-bezier(.77, 0, .18, 1);
+}
+
+/* ---------- header logo with hat ---------- */
+.mai-logo {
+    font-family: Arial, Helvetica, sans-serif;
+    text-transform: none;
+    letter-spacing: -.06em;
+    margin-left: clamp(14px, 2.4vw, 40px); /* moves the logo away from the left edge */
+}
+
+.mai-logo-word {
+    position: relative;
+    display: inline-flex;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: -.06em;
+    line-height: .9;
+    color: #fff;
+    text-transform: none;
+}
+
+.mai-logo-word > span {
+    display: block;
+}
+
+.mai-logo-hat {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 30px;
+    display: block;
+    opacity: 0;
+    pointer-events: none;
+    transform: rotate(-6deg);
+    transform-origin: 50% 100%;
+    filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .6));
+}
+
+.mai-logo-hat.is-shown {
+    opacity: 1;
+}
+
+.mai-logo-hat svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+body.mt-flying .mai-logo-word > span {
+    visibility: hidden;
+}
+
+@media (max-width: 600px) {
+    .mai-logo-word {
+        font-size: 22px;
+    }
+}
+
+/* ---------- hero heading: hidden while the cover words fly in ---------- */
+.mai-hx {
+    transition: opacity .7s ease .15s;
+}
+
+body.mt-flying .mai-hl {
+    visibility: hidden;
+}
+
+body.mt-flying .mai-hx {
+    opacity: 0;
+    transition: none;
+}
+
+/* the home heading and the intro words share the same weight so they match when they land */
+.mai-hero h1 {
+    font-weight: 600;
+}
+
+/*
+ * ===== MAITEAM typography - one system for the whole site =====
+ *   Headings and big titles ........ Playfair Display (serif)
+ *   Everything else ................ Arial (one sans font, no italics)
+ *   Small labels ................... 13px, bold, same letter-spacing
+ *   Reading text ................... 15-17px, near-white on dark
+ */
+
+body,
+button,
+input,
+textarea,
+select {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* small text that used the serif font -> same sans as the rest */
+.mai-navigation a,
+.mai-school-lead,
+.mai-fav-caption,
+.mai-one-only figcaption,
+.mai-social span,
+.mai-contact-people strong {
+    font-family: Arial, Helvetica, sans-serif;
+    font-style: normal;
+}
+
+/* header menu */
+.mai-navigation a {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    color: rgba(255, 255, 255, .94);
+    text-shadow: 0 1px 10px rgba(0, 0, 0, .65);
+}
+
+.mai-navigation a:hover,
+.mai-navigation a.is-active {
+    color: #fff;
+}
+
+/* all small capital labels look the same */
+.mai-eyebrow,
+.mai-card-label,
+.mai-card-front p,
+.mai-flip-hint,
+.mai-details span,
+.mai-member-details span,
+.mai-member-role,
+.mai-card-role,
+.mai-project-caption span,
+.mai-language-file,
+.mai-language-run,
+.mai-field-label,
+.mai-school-when,
+.mai-hero-button,
+.mai-contact-send,
+.mai-contact-drawer-more,
+.mai-contact-drawer-close {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .12em;
+}
+
+.mai-eyebrow,
+.mai-card-label,
+.mai-flip-hint,
+.mai-field-label,
+.mai-contact-drawer-close {
+    color: #fff;
+}
+
+.mai-details span,
+.mai-member-details span,
+.mai-member-role,
+.mai-card-role,
+.mai-project-caption span,
+.mai-language-file,
+.mai-school-when {
+    color: #e6e6e6;
+}
+
+/* values / reading text */
+.mai-hero-description {
+    font-size: 17px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, .95);
+    text-shadow: 0 1px 14px rgba(0, 0, 0, .65);
+}
+
+.mai-hero h1 {
+    text-shadow: 0 2px 26px rgba(0, 0, 0, .5);
+}
+
+.mai-member-details strong {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: #fff;
+}
+
+.mai-details strong {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #fff;
+}
+
+.mai-card-back a,
+.mai-member-back,
+.mai-pill-nav a,
+.mai-contact-people span,
+.mai-contact-people a,
+.mai-contact-drawer-role,
+.mai-contact-drawer-phone,
+.mai-contact-drawer-email,
+.mai-footer-description {
+    font-size: 15px;
+    color: rgba(255, 255, 255, .94);
+}
+
+.mai-contact-side-copy,
+.mai-school-lead {
+    font-size: 16px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, .92);
+}
+
+.mai-contact-note,
+.mai-fav-card span,
+.mai-fav-caption {
+    font-size: 14px;
+}
+
+.mai-language-code {
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.mai-footer-copyright {
+    font-size: 13px;
+    color: #b8b8b8;
+}
+
+@media (max-width: 800px) {
+    .mai-hero-description {
+        font-size: 16px;
+    }
+
+    .mai-navigation a {
+        font-size: 13px;
+        letter-spacing: .06em;
+    }
+}
+
+
+/* ===== Meet the team: the cards start as a fanned deck, click to deal them into a line ===== */
+.mai-team-grid {
+    position: relative;
+    transition: height 1.1s cubic-bezier(.22, 1, .36, 1);
+}
+
+.mai-team-grid .mai-card-wrap {
+    transform-origin: 50% 100%;
+    transition: transform 1s cubic-bezier(.22, 1, .36, 1), opacity .4s ease;
+}
+
+/* the deck */
+.mai-team-grid.is-stacked .mai-card-wrap {
+    opacity: 1;
+    animation: none !important;
+    transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(var(--rot, 0deg)) scale(var(--sc, 1));
     cursor: pointer;
-    pointer-events: auto;
-    outline: none;
 }
 
-#mt-lamp-knob {
-    fill: #5c5c64;
-    transition: fill .3s ease, filter .3s ease;
+.mai-team-grid.is-stacked .mai-card-front .mai-flip-hint {
+    opacity: 0;
 }
 
-#mt-lamp-switch[aria-checked="true"] #mt-lamp-knob {
-    fill: #fff;
-    filter: drop-shadow(0 0 4px #fff);
+.mai-team-grid.mai-no-trans,
+.mai-team-grid.mai-no-trans * {
+    transition: none !important;
 }
 
-#mt-lamp-switch:focus-visible ellipse {
-    stroke: #fff;
+/* the card: black playing-card back first, member info on the other side */
+.mai-id-card,
+.mai-card-inner {
+    height: 540px;
 }
 
-#mt-lamp-ping {
-    fill: none;
-    stroke: #fff;
-    stroke-width: 1.5;
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: mtLampPing 1.8s ease-out infinite;
+.mai-card-wrap.is-settled .mai-hanger {
+    animation: none;
 }
 
-.mt-lamp.is-lit #mt-lamp-ping {
-    display: none;
+.mai-card-front {
+    padding: 0 0 20px;
+    background: linear-gradient(160deg, #4b4b4b 0%, #292929 45%, #141414 100%);
+    border: 1px solid #6c6c6c;
+    color: #fff;
 }
 
-@keyframes mtLampPing {
-    0% { transform: scale(.6); opacity: .9; }
-    100% { transform: scale(2.4); opacity: 0; }
+.mai-card-front .mai-flip-hint {
+    margin-bottom: 70px; /* sits above the bottom corner, never touches it */
 }
 
-@media (max-width: 760px) {
-    .mt-lamp {
-        top: auto;
-        right: 4vw;
-        bottom: 10vh;
-        width: min(280px, 72vw);
-        transform: none;
+.mai-card-back {
+    padding: 18px 18px 16px;
+}
+
+.mai-card-back .mai-card-photo {
+    height: 150px;
+    margin: 0 0 12px;
+}
+
+.mai-card-back .mai-card-photo-front {
+    height: 150px !important;
+}
+
+.mai-card-back h3 {
+    margin: 0 0 4px;
+}
+
+.mai-card-role {
+    margin: 0 0 6px;
+    color: #e6e6e6;
+}
+
+.mai-card-back .mai-details {
+    gap: 8px;
+    margin: 10px 0 2px;
+}
+
+.mai-card-back .mai-details li {
+    padding-bottom: 7px;
+}
+
+.mai-card-back a {
+    margin-top: 12px;
+}
+
+.mai-deck-corner {
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font: 600 46px/1 "Playfair Display", Georgia, serif;
+}
+
+.mai-deck-corner b {
+    margin-top: 6px;
+    font: 400 30px/1 Arial, Helvetica, sans-serif;
+}
+
+.mai-deck-corner.is-bottom {
+    top: auto;
+    left: auto;
+    right: 20px;
+    bottom: 18px;
+    transform: rotate(180deg);
+}
+
+.mai-deck-center {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    color: #dcdcdc;
+    font: 400 120px/1 Arial, Helvetica, sans-serif;
+}
+
+.mai-deck-hint {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 4px;
+    text-align: center;
+    color: #fff;
+    font: 700 13px/1 Arial, Helvetica, sans-serif;
+    letter-spacing: .12em;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .4s ease;
+}
+
+.mai-team-grid.is-stacked .mai-deck-hint {
+    opacity: 1;
+    animation: maiDeckPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes maiDeckPulse {
+    50% { opacity: .45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mai-team-grid,
+    .mai-team-grid .mai-card-wrap {
+        transition: none !important;
     }
 }

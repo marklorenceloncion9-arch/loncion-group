@@ -39,7 +39,7 @@ function maiteam_get_members() {
             'email'     => 'marklorenceloncion9@gmail.com',
             'portrait'  => maiteam_img('Professional-ID-Portrait-on-White-Background.png'),
             'hover'     => maiteam_theme_img('loncion-spiderman.png'),
-            'dreams'    => 'I want to grow into a software engineer who builds tools people actually love to use - clean systems, honest work, and a life where code makes people live better and easier. I also want to be a WEB DEVELOPER and GAME DEVELOPER',
+            'dreams'    => 'To grow into a software engineer who builds clean, honest tools that people actually love to use, and to build a career as a web developer and game developer.',
             'favorites' => array(
                 array('src' => maiteam_theme_img('loncion/loncion-fav-01.jpg'), 'label' => 'Championnn'),
                 array('src' => maiteam_theme_img('loncion/loncion-fav-02.jpg'), 'label' => 'Bridge days'),
@@ -76,7 +76,7 @@ function maiteam_get_members() {
             'email'     => 'honey.rivera@maiteam.group',
             'portrait'  => maiteam_img('Professional-Portrait-on-White-Background.png'),
             'hover'     => maiteam_theme_img('rivera-spidergwen.png'),
-            'dreams'    => 'I want to write words that make complex ideas feel simple - stories, manuals, and messages that help people understand, feel, and move forward.',
+            'dreams'    => 'To build a career as a technical writer who makes complex ideas feel simple through clear manuals, stories, and messages that help people understand and move forward.',
             'favorites' => array(
                 array('src' => maiteam_theme_img('rivera/rivera-fav-01.jpg'), 'label' => 'Waterfall view'),
                 array('src' => maiteam_theme_img('rivera/rivera-fav-02.jpg'), 'label' => 'Love in the sand'),
@@ -113,7 +113,7 @@ function maiteam_get_members() {
             'email'     => 'castil.queendilyn@gmail.com',
             'portrait'  => maiteam_img('Professional-Business-Headshot.png'),
             'hover'     => maiteam_theme_img('castil-starfire.png'),
-            'dreams'    => 'A healthy body and a successful business owner.',
+            'dreams'    => 'To become a successful business owner and to stay healthy enough to keep building my career for the long run.',
             'favorites' => array(
                 array('src' => maiteam_theme_img('castil/castil-fav-01.jpg'), 'label' => 'Peace sign'),
                 array('src' => maiteam_theme_img('castil/castil-fav-02.jpg'), 'label' => 'Snack stop'),
@@ -150,7 +150,7 @@ function maiteam_get_members() {
             'email'     => 'mitchirlou6@gmail.com',
             'portrait'  => maiteam_img('Professional-CV-Portrait.png'),
             'hover'     => maiteam_theme_img('maglangit/maglangit-wonderwoman.png'),
-            'dreams'    => 'Military.',
+            'dreams'    => 'To build a career in the military and serve with discipline and responsibility.',
             'favorites' => array(
                 array('src' => maiteam_theme_img('maglangit/maglangit-fav-01-mall.jpg'), 'label' => 'Mall light'),
                 array('src' => maiteam_theme_img('maglangit/maglangit-fav-02-florals.jpg'), 'label' => 'Soft florals'),

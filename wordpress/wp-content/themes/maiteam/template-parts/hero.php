@@ -23,9 +23,9 @@ $slides  = array(
     <div class="mai-hero-content">
 
         <h1>
-            CREATIVITY,<br>
-            INNOVATION AND<br>
-            EXCELLENCE
+            <span class="mai-hl">CREATIVITY</span><span class="mai-hx">,</span><br>
+            <span class="mai-hl">INNOVATION</span> <span class="mai-hl">AND</span><br>
+            <span class="mai-hl">EXCELLENCE</span>
         </h1>
 
         <p class="mai-hero-description">

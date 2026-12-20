@@ -16,21 +16,21 @@ function maiteam_enqueue_assets() {
         'maiteam-main',
         get_template_directory_uri() . '/assets/css/main.css',
         array('maiteam-fonts'),
-        '7.69'
+        '7.65'
     );
 
     wp_enqueue_style(
         'maiteam-cover',
         get_template_directory_uri() . '/assets/css/intro-cover.css',
         array('maiteam-main'),
-        '4.5'
+        '10.7'
     );
 
     wp_enqueue_script(
         'maiteam-cover',
         get_template_directory_uri() . '/assets/js/intro-cover.js',
         array(),
-        '3.7',
+        '10.7',
         true
     );
 
@@ -38,7 +38,7 @@ function maiteam_enqueue_assets() {
         'maiteam-main',
         get_template_directory_uri() . '/assets/js/main.js',
         array(),
-        '7.58',
+        '7.59',
         true
     );
 

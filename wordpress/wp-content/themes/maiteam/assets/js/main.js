@@ -235,12 +235,28 @@
 
     if (slides.length >= 2) {
         let current = 0;
+        let slideTimer = null;
 
-        setInterval(function () {
+        function showSlide(index) {
             slides[current].classList.remove("is-active");
-            current = (current + 1) % slides.length;
+            current = index % slides.length;
             slides[current].classList.add("is-active");
-        }, 5000);
+        }
+
+        function startSlideTimer() {
+            clearInterval(slideTimer);
+            slideTimer = setInterval(function () {
+                showSlide(current + 1);
+            }, 5000);
+        }
+
+        startSlideTimer();
+
+        // the intro cover ends on photo 3, so the hero starts on photo 3 too
+        window.addEventListener("maiteam:hero-slide", function (e) {
+            showSlide(e.detail);
+            startSlideTimer();
+        });
     }
 
     const memberOverlay = document.getElementById("mai-member-overlay");

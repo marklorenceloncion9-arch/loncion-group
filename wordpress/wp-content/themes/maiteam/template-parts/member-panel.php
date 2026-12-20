@@ -54,7 +54,7 @@ $home    = home_url('/');
         </div>
 
         <div class="mai-member-dreams">
-            <p class="mai-eyebrow">FUTURE DREAMS</p>
+            <p class="mai-eyebrow">CAREER OBJECTIVES</p>
             <p><?php echo esc_html($member['dreams']); ?></p>
         </div>
     </section>

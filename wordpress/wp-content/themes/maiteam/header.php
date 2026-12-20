@@ -25,6 +25,18 @@ $contact_href = $is_member ? home_url('/#contact') : '#contact';
 
     <div class="mai-header-container">
 
+        <a href="<?php echo esc_url($home_href); ?>" class="mai-logo" aria-label="MAITEAM">
+            <span class="mai-logo-word" id="mai-logo-word" aria-hidden="true"><span>M</span><span>A</span><span>I</span><span>T</span><span>E</span><span>A</span><span>M</span><i class="mai-logo-hat">
+            <svg viewBox="0 0 220 120" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="110" cy="92" rx="104" ry="20" fill="#111" stroke="#fff" stroke-width="3"/>
+                <path d="M44 88 C40 40 62 10 96 12 C104 22 116 22 124 12 C158 10 180 40 176 88 C150 100 70 100 44 88Z" fill="#111" stroke="#fff" stroke-width="3"/>
+                <path d="M96 12 C100 30 120 30 124 12" fill="none" stroke="#fff" stroke-width="3"/>
+                <path d="M45 76 C70 88 150 88 175 76 L176 88 C150 100 70 100 44 88Z" fill="#fff"/>
+                <rect x="140" y="78" width="14" height="14" rx="2" fill="#111" transform="rotate(8 147 85)"/>
+            </svg>
+            </i></span>
+        </a>
+
         <nav class="mai-navigation" aria-label="Primary">
             <a href="<?php echo esc_url($home_href); ?>"<?php echo $is_member ? '' : ' class="is-active"'; ?>>Home</a>
             <a href="<?php echo esc_url($about_href); ?>">About Us</a>
@@ -32,11 +44,6 @@ $contact_href = $is_member ? home_url('/#contact') : '#contact';
             <a href="<?php echo esc_url($languages_href); ?>">Languages</a>
             <a href="<?php echo esc_url($contact_href); ?>">Contact</a>
         </nav>
-
-        <a href="<?php echo esc_url($home_href); ?>" class="mai-logo" id="mai-logo" aria-label="MAITEAM">
-            <span class="mai-logo-sizer" aria-hidden="true">MAITEAM</span>
-            <span class="mai-wordmark" id="mai-wordmark"><span class="mt-word-left">MAI</span><span class="mt-word-right">TEAM</span></span>
-        </a>
 
     </div>
 
