@@ -826,3 +826,27 @@ select {
         transition-duration: .01s;
     }
 }
+
+
+/* ===== phones: the intro words (CREATIVITY, INNOVATION, AND, EXCELLENCE) and the home hero stay plain dark, no photo behind ===== */
+@media (max-width: 800px) {
+    #maiteam-cover,
+    #maiteam-cover .mt-stage {
+        background: #000;
+    }
+
+    #maiteam-cover .mt-bgs,
+    #maiteam-cover .mt-bg {
+        display: none;
+    }
+
+    .mai-hero {
+        background: #000;
+    }
+
+    .mai-hero-slideshow,
+    .mai-hero-slide,
+    .mai-hero-overlay {
+        display: none;
+    }
+}

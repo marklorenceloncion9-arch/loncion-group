@@ -623,7 +623,15 @@
     .mai-stack .nstage { top: 168px; }
     .mai-stack-js .mai-stack-stage { align-items: flex-end; }
     .mai-stack-js .mai-stack-deck { height: min(100%, 47vh); }
-    .mai-stack-js .mai-night-switch { position: absolute; right: 0; top: 0; margin: 0; }
+    /* the button sits centred just under the title, no longer on top of it */
+    .mai-stack-js .mai-night-switch {
+        position: absolute;
+        left: 50%;
+        top: 100%;
+        margin: 6px 0 0;
+        transform: translateX(-50%);
+        white-space: nowrap;
+    }
     .mai-stack-js .mai-projects-heading { padding-right: 0; }
     .mai-stack-js .mai-stack-face { grid-template-rows: minmax(0, 0.9fr) minmax(0, 1fr); }
 }

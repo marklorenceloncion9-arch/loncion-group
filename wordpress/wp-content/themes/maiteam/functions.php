@@ -23,7 +23,7 @@ function maiteam_enqueue_assets() {
         'maiteam-cover',
         get_template_directory_uri() . '/assets/css/intro-cover.css',
         array('maiteam-main'),
-        '11.1'
+        '11.2'
     );
 
     wp_enqueue_script(
@@ -39,7 +39,7 @@ function maiteam_enqueue_assets() {
         'maiteam-projects-stack',
         get_template_directory_uri() . '/assets/css/projects-stack.css',
         array('maiteam-main'),
-        '1.0'
+        '1.1'
     );
 
     wp_enqueue_script(
