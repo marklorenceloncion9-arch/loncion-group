@@ -73,7 +73,7 @@ $home    = home_url('/');
         );
         ?>
         <div class="mai-school-timeline">
-            <span class="mai-school-line" aria-hidden="true"></span>
+            <span class="mai-school-line" aria-hidden="true"><i class="mai-smoke"></i><i class="mai-smoke"></i><i class="mai-smoke"></i></span>
             <?php foreach ($levels as $key => $label) :
                 $entry = isset($schools[$key]) ? $schools[$key] : '';
                 $place = '';

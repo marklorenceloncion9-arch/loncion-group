@@ -663,3 +663,120 @@ select {
         transition: none !important;
     }
 }
+
+
+/* ===== School timeline: a lit cigarette travels down the line instead of the light ===== */
+
+/* the trail it leaves is warm, like glowing embers */
+.mai-school-line {
+    background: linear-gradient(180deg, rgba(255, 226, 170, .95), rgba(255, 138, 48, .85));
+    box-shadow: 0 0 14px rgba(255, 128, 40, .55);
+}
+
+.mai-school-dot.is-lit {
+    background: #fff3e0;
+    box-shadow:
+        0 0 0 5px rgba(255, 150, 60, .16),
+        0 0 16px 3px rgba(255, 122, 30, .85);
+}
+
+/* the cigarette: filter on top, white paper, grey ash at the burning end */
+.mai-school-line {
+    --cig-len: 70px;
+}
+
+.mai-school-line::after {
+    left: 50%;
+    bottom: 0;
+    width: var(--cig-len);         /* lying on its side: filter on the left, fire on the right */
+    height: 9px;
+    border-radius: 2px 3px 3px 2px;
+    background:
+        linear-gradient(180deg, rgba(0, 0, 0, .14), rgba(255, 255, 255, .28) 35%, rgba(0, 0, 0, .14)),
+        linear-gradient(90deg,
+            #d79a58 0 18%,
+            #a9692c 18% 20%,
+            #f7f3ec 20% 92%,
+            #b9b9b9 92% 96%,
+            #6d6d6d 96% 100%);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .5);
+    transform: translate(-50%, 50%);
+    opacity: 0;
+    transition: opacity .3s ease;
+}
+
+.mai-school-line.is-drawing::after {
+    opacity: 1;
+}
+
+/* the fire at the tip */
+.mai-school-line::before {
+    content: "";
+    position: absolute;
+    left: calc(50% + var(--cig-len) / 2);
+    bottom: 0;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 40%, #fff3b0 0%, #ffb14a 35%, #ff5a14 75%, #c42a00 100%);
+    box-shadow:
+        0 0 8px 3px rgba(255, 150, 50, .95),
+        0 0 22px 9px rgba(255, 90, 20, .45);
+    transform: translate(-50%, 50%);
+    opacity: 0;
+    z-index: 2;
+    transition: opacity .3s ease;
+}
+
+.mai-school-line.is-drawing::before {
+    opacity: 1;
+    animation: maiEmberFlicker .9s ease-in-out infinite alternate;
+}
+
+@keyframes maiEmberFlicker {
+    0%   { transform: translate(-50%, 50%) scale(.9);  filter: brightness(.95); }
+    35%  { transform: translate(-50%, 50%) scale(1.12); filter: brightness(1.25); }
+    70%  { transform: translate(-50%, 50%) scale(.97); filter: brightness(1.05); }
+    100% { transform: translate(-50%, 50%) scale(1.18); filter: brightness(1.3); }
+}
+
+/* little puffs of smoke drifting up from the tip */
+.mai-smoke {
+    position: absolute;
+    left: calc(50% + var(--cig-len) / 2);
+    bottom: 4px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: rgba(232, 232, 240, .5);
+    filter: blur(2.5px);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.mai-school-line.is-drawing .mai-smoke {
+    animation: maiSmoke 2.8s ease-out infinite;
+}
+
+.mai-smoke:nth-child(1) { --drift: 18px;  animation-delay: 0s; }
+.mai-smoke:nth-child(2) { --drift: -16px; animation-delay: .95s; }
+.mai-smoke:nth-child(3) { --drift: 6px;   animation-delay: 1.9s; }
+
+@keyframes maiSmoke {
+    0%   { opacity: 0;   transform: translate(-50%, 0) scale(.5); }
+    15%  { opacity: .7; }
+    100% { opacity: 0;   transform: translate(calc(-50% + var(--drift, 0px)), -96px) scale(2.8); }
+}
+
+@media (max-width: 800px) {
+    .mai-school-line {
+        --cig-len: 46px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mai-school-line.is-drawing::before,
+    .mai-school-line.is-drawing .mai-smoke {
+        animation: none;
+    }
+}

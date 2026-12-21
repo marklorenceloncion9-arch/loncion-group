@@ -23,14 +23,14 @@ function maiteam_enqueue_assets() {
         'maiteam-cover',
         get_template_directory_uri() . '/assets/css/intro-cover.css',
         array('maiteam-main'),
-        '10.7'
+        '11.0'
     );
 
     wp_enqueue_script(
         'maiteam-cover',
         get_template_directory_uri() . '/assets/js/intro-cover.js',
         array(),
-        '10.7',
+        '11.0',
         true
     );
 
