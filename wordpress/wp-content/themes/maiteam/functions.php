@@ -16,7 +16,7 @@ function maiteam_enqueue_assets() {
         'maiteam-main',
         get_template_directory_uri() . '/assets/css/main.css',
         array('maiteam-fonts'),
-        '7.66'
+        '7.67'
     );
 
     wp_enqueue_style(
@@ -30,7 +30,7 @@ function maiteam_enqueue_assets() {
         'maiteam-cover',
         get_template_directory_uri() . '/assets/js/intro-cover.js',
         array(),
-        '11.0',
+        '11.1',
         true
     );
 
