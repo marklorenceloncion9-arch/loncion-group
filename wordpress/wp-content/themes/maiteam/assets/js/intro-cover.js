@@ -529,9 +529,21 @@
     window.addEventListener("touchstart", function (e) {
         if (!e.touches.length) return;
         touchStartY = e.touches[0].clientY;
+
+        // holdScroll is only released by the mouse wheel, and phones never fire "wheel".
+        // Without this, every swipe stays blocked once the intro has finished.
+        if (Date.now() >= holdUntil) {
+            holdScroll = false;
+        }
     }, { passive: true });
 
     window.addEventListener("touchmove", function (e) {
+        // a member page or the contact drawer is open: let it scroll normally
+        if (document.body.classList.contains("mai-member-open") ||
+            document.body.classList.contains("mai-contact-open")) {
+            return;
+        }
+
         if (ready && (!lifted || animating || holdScroll || Date.now() < holdUntil)) {
             e.preventDefault();
         }
