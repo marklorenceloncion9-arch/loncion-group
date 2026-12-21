@@ -82,7 +82,7 @@ function maiteam_get_members() {
                 ),
             ),
             'phone'     => '09262280185',
-            'email'     => 'honey.rivera@maiteam.group',
+            'email'     => 'occriverahoneyrose@gmail.com',
             'portrait'  => maiteam_img('Professional-Portrait-on-White-Background.png'),
             'hover'     => maiteam_theme_img('rivera-spidergwen.png'),
             'about'     => array(
