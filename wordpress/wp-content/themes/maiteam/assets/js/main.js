@@ -283,6 +283,7 @@
         function clearChosen() {
             cards.forEach(function (card) {
                 card.classList.remove("is-chosen");
+                card.setAttribute("aria-pressed", "false");
             });
 
             if (caption) {
@@ -290,14 +291,48 @@
             }
         }
 
+        function uncenter() {
+            cards.forEach(function (card) {
+                card.classList.remove("is-centered");
+            });
+
+            fan.classList.remove("has-centered");
+        }
+
+        // glide a flipped card to the middle of the row
+        function centerCard(card) {
+            uncenter();
+
+            const dx = fan.clientWidth / 2 - (card.offsetLeft + card.offsetWidth / 2);
+            const dy = fan.clientHeight / 2 - (card.offsetTop + card.offsetHeight / 2);
+
+            card.style.setProperty("--cx", dx + "px");
+            card.style.setProperty("--cy", dy + "px");
+            card.classList.add("is-centered");
+            fan.classList.add("has-centered");
+        }
+
+        // 1st click: the card fires, then flips and stays flipped.
+        // Later clicks on a flipped card: it goes to the middle, and back again.
+        function toggleChosen(card) {
+            if (!card.classList.contains("is-chosen")) {
+                uncenter();
+                card.classList.add("is-chosen");
+                card.setAttribute("aria-pressed", "true");
+                return;
+            }
+
+            if (card.classList.contains("is-centered")) {
+                uncenter();
+            } else {
+                centerCard(card);
+            }
+        }
+
         const observer = new IntersectionObserver(
             function (entries) {
                 entries.forEach(function (entry) {
                     fan.classList.toggle("is-fanned", entry.isIntersecting);
-
-                    if (!entry.isIntersecting) {
-                        clearChosen();
-                    }
                 });
             },
             {
@@ -308,27 +343,37 @@
 
         observer.observe(fan);
 
+        fan.addEventListener("click", function (event) {
+            if (!event.target.closest(".mai-fav-card")) {
+                uncenter();
+            }
+        });
+
+        window.addEventListener("resize", uncenter);
+
         cards.forEach(function (card) {
             card.addEventListener("click", function (event) {
                 if (event.target.closest(".mai-heart")) {
                     return;
                 }
 
-                fan.classList.add("is-fanned");
+                event.stopPropagation();
+                toggleChosen(card);
+            });
 
-                const already = card.classList.contains("is-chosen");
-                clearChosen();
+            card.addEventListener("keydown", function (event) {
+                if (event.target !== card) {
+                    return;
+                }
 
-                if (!already) {
-                    card.classList.add("is-chosen");
-
-                    if (caption) {
-                        const label = card.querySelector("span");
-                        caption.textContent = label ? label.textContent : "";
-                    }
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    toggleChosen(card);
                 }
             });
         });
+
+
     }
 
     function bindHearts(panel) {
@@ -451,6 +496,7 @@
         requestAnimationFrame(function () {
             memberOverlay.classList.add("is-open");
             window.setTimeout(syncScrollAppears, 80);
+            window.setTimeout(syncSchoolLines, 80);
         });
 
         if (header) {
@@ -703,33 +749,67 @@
     function syncSchoolLines() {
         schoolTimelines.forEach(function (timeline) {
             const line = timeline.querySelector(".mai-school-line");
-            const dots = timeline.querySelectorAll(".mai-school-dot");
+            const dots = Array.prototype.slice.call(timeline.querySelectorAll(".mai-school-dot"));
 
             if (!line || !dots.length) {
                 return;
             }
 
             const timelineRect = timeline.getBoundingClientRect();
-            const first = dots[0].getBoundingClientRect();
-            const last = dots[dots.length - 1].getBoundingClientRect();
-            const start = first.top + first.height / 2 - timelineRect.top;
-            const end = last.top + last.height / 2 - timelineRect.top;
-            const track = Math.max(end - start, 1);
-            const tip = (window.innerHeight || document.documentElement.clientHeight) * 0.62;
-            let progress = schoolMotionReduced ? 1 : (tip - timelineRect.top - start) / track;
 
-            progress = Math.max(0, Math.min(1, progress));
+            // hidden panel (member page closed): nothing is lit
+            if (!timelineRect.height) {
+                line.style.height = "0px";
+                line.classList.remove("is-drawing");
 
-            line.style.top = start + "px";
-            line.style.height = (track * progress) + "px";
-            line.classList.toggle("is-drawing", progress > 0.02 && progress < 0.995);
+                dots.forEach(function (dot) {
+                    dot.classList.remove("is-lit", "is-aimed");
+                    setSchoolCard(dot, false);
+                });
 
-            dots.forEach(function (dot) {
-                const dotRect = dot.getBoundingClientRect();
-                const dotY = dotRect.top + dotRect.height / 2 - timelineRect.top;
-                dot.classList.toggle("is-lit", dotY <= start + track * progress + 8);
+                return;
+            }
+
+            // y of every dot centre, measured from the top of the timeline
+            const centers = dots.map(function (dot) {
+                const r = dot.getBoundingClientRect();
+                return r.top + r.height / 2 - timelineRect.top;
+            });
+
+            const lead = 64;                                   // the cigarette comes in from above the first dot
+            const top = centers[0] - lead;
+            const last = centers[centers.length - 1];
+            const aim = (window.innerHeight || document.documentElement.clientHeight) * 0.62 - timelineRect.top;
+
+            // y of the burning tip: follows the scroll, never past the last dot
+            const tip = schoolMotionReduced ? last : Math.max(top, Math.min(last, aim));
+
+            line.style.top = top + "px";
+            line.style.height = (tip - top) + "px";
+            line.classList.toggle("is-drawing", tip - top > 6);
+
+            dots.forEach(function (dot, i) {
+                const gap = centers[i] - tip;                  // distance still to travel to this dot
+
+                // lit only when the tip is actually ON the dot, aimed once it is close
+                const lit = gap <= 1;
+                const aimed = !lit && gap < 52;
+
+                dot.classList.toggle("is-lit", lit);
+                dot.classList.toggle("is-aimed", aimed);
+                setSchoolCard(dot, lit);
             });
         });
+    }
+
+    // fires the card that belongs to a dot: it flips over and reveals the logo
+    function setSchoolCard(dot, fired) {
+        const item = dot.closest(".mai-school-item");
+        const card = item ? item.querySelector(".mai-school-card") : null;
+
+        if (card) {
+            card.classList.toggle("is-fired", fired);
+        }
     }
 
     syncSchoolLines();

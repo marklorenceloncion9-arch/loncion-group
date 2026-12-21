@@ -40,6 +40,7 @@ function maiteam_get_members() {
             'portrait'  => maiteam_img('Professional-ID-Portrait-on-White-Background.png'),
             'hover'     => maiteam_theme_img('loncion-spiderman.png'),
             'dreams'    => 'To grow into a software engineer who builds clean, honest tools that people actually love to use, and to build a career as a web developer and game developer.',
+            'skills'    => array('HTML & CSS', 'JavaScript', 'PHP', 'Python', 'WordPress', 'Web Development'),
             'favorites' => array(
                 array('src' => maiteam_theme_img('loncion/loncion-fav-01.jpg'), 'label' => 'Championnn'),
                 array('src' => maiteam_theme_img('loncion/loncion-fav-02.jpg'), 'label' => 'Bridge days'),
@@ -77,6 +78,7 @@ function maiteam_get_members() {
             'portrait'  => maiteam_img('Professional-Portrait-on-White-Background.png'),
             'hover'     => maiteam_theme_img('rivera-spidergwen.png'),
             'dreams'    => 'To build a career as a technical writer who makes complex ideas feel simple through clear manuals, stories, and messages that help people understand and move forward.',
+            'skills'    => array('Technical Writing', 'Documentation', 'User Manuals', 'Proofreading', 'Storytelling'),
             'favorites' => array(
                 array('src' => maiteam_theme_img('rivera/rivera-fav-01.jpg'), 'label' => 'Waterfall view'),
                 array('src' => maiteam_theme_img('rivera/rivera-fav-02.jpg'), 'label' => 'Love in the sand'),
@@ -114,6 +116,7 @@ function maiteam_get_members() {
             'portrait'  => maiteam_img('Professional-Business-Headshot.png'),
             'hover'     => maiteam_theme_img('castil-starfire.png'),
             'dreams'    => 'To become a successful business owner and to stay healthy enough to keep building my career for the long run.',
+            'skills'    => array('Systems Analysis', 'Requirements Gathering', 'Process Mapping', 'Problem Solving'),
             'favorites' => array(
                 array('src' => maiteam_theme_img('castil/castil-fav-01.jpg'), 'label' => 'Peace sign'),
                 array('src' => maiteam_theme_img('castil/castil-fav-02.jpg'), 'label' => 'Snack stop'),
@@ -151,6 +154,7 @@ function maiteam_get_members() {
             'portrait'  => maiteam_img('Professional-CV-Portrait.png'),
             'hover'     => maiteam_theme_img('maglangit/maglangit-wonderwoman.png'),
             'dreams'    => 'To build a career in the military and serve with discipline and responsibility.',
+            'skills'    => array('Project Management', 'Planning & Scheduling', 'Team Coordination', 'Leadership'),
             'favorites' => array(
                 array('src' => maiteam_theme_img('maglangit/maglangit-fav-01-mall.jpg'), 'label' => 'Mall light'),
                 array('src' => maiteam_theme_img('maglangit/maglangit-fav-02-florals.jpg'), 'label' => 'Soft florals'),

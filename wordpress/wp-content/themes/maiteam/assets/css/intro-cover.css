@@ -665,42 +665,33 @@ select {
 }
 
 
-/* ===== School timeline: a lit cigarette travels down the line instead of the light ===== */
+/* ===== School timeline: a lit cigarette travels down the line, tip first ===== */
 
 /* the trail it leaves is warm, like glowing embers */
 .mai-school-line {
-    background: linear-gradient(180deg, rgba(255, 226, 170, .95), rgba(255, 138, 48, .85));
+    --cig-len: 64px;
+    background: linear-gradient(180deg, rgba(255, 226, 170, .0), rgba(255, 226, 170, .95) 30%, rgba(255, 138, 48, .85));
     box-shadow: 0 0 14px rgba(255, 128, 40, .55);
 }
 
-.mai-school-dot.is-lit {
-    background: #fff3e0;
-    box-shadow:
-        0 0 0 5px rgba(255, 150, 60, .16),
-        0 0 16px 3px rgba(255, 122, 30, .85);
-}
-
-/* the cigarette: filter on top, white paper, grey ash at the burning end */
-.mai-school-line {
-    --cig-len: 70px;
-}
-
+/* the cigarette stands on the line, filter up, burning tip pointing DOWN at the next dot.
+   The tip is exactly the bottom of the line, so it is always centred on the dot it reaches. */
 .mai-school-line::after {
     left: 50%;
     bottom: 0;
-    width: var(--cig-len);         /* lying on its side: filter on the left, fire on the right */
-    height: 9px;
-    border-radius: 2px 3px 3px 2px;
+    width: 9px;
+    height: var(--cig-len);
+    border-radius: 3px 3px 2px 2px;
     background:
-        linear-gradient(180deg, rgba(0, 0, 0, .14), rgba(255, 255, 255, .28) 35%, rgba(0, 0, 0, .14)),
-        linear-gradient(90deg,
+        linear-gradient(90deg, rgba(0, 0, 0, .16), rgba(255, 255, 255, .3) 40%, rgba(0, 0, 0, .16)),
+        linear-gradient(180deg,
             #d79a58 0 18%,
             #a9692c 18% 20%,
-            #f7f3ec 20% 92%,
-            #b9b9b9 92% 96%,
-            #6d6d6d 96% 100%);
+            #f7f3ec 20% 90%,
+            #b9b9b9 90% 95%,
+            #6d6d6d 95% 100%);
     box-shadow: 0 2px 8px rgba(0, 0, 0, .5);
-    transform: translate(-50%, 50%);
+    transform: translate(-50%, 0);
     opacity: 0;
     transition: opacity .3s ease;
 }
@@ -709,11 +700,11 @@ select {
     opacity: 1;
 }
 
-/* the fire at the tip */
+/* the fire at the very tip */
 .mai-school-line::before {
     content: "";
     position: absolute;
-    left: calc(50% + var(--cig-len) / 2);
+    left: 50%;
     bottom: 0;
     width: 11px;
     height: 11px;
@@ -740,10 +731,10 @@ select {
     100% { transform: translate(-50%, 50%) scale(1.18); filter: brightness(1.3); }
 }
 
-/* little puffs of smoke drifting up from the tip */
+/* little puffs of smoke drifting up and away from the tip */
 .mai-smoke {
     position: absolute;
-    left: calc(50% + var(--cig-len) / 2);
+    left: 50%;
     bottom: 4px;
     width: 11px;
     height: 11px;
@@ -758,14 +749,58 @@ select {
     animation: maiSmoke 2.8s ease-out infinite;
 }
 
-.mai-smoke:nth-child(1) { --drift: 18px;  animation-delay: 0s; }
-.mai-smoke:nth-child(2) { --drift: -16px; animation-delay: .95s; }
-.mai-smoke:nth-child(3) { --drift: 6px;   animation-delay: 1.9s; }
+.mai-smoke:nth-child(1) { --drift: 26px;  animation-delay: 0s; }
+.mai-smoke:nth-child(2) { --drift: -26px; animation-delay: .95s; }
+.mai-smoke:nth-child(3) { --drift: 34px;  animation-delay: 1.9s; }
 
 @keyframes maiSmoke {
     0%   { opacity: 0;   transform: translate(-50%, 0) scale(.5); }
     15%  { opacity: .7; }
     100% { opacity: 0;   transform: translate(calc(-50% + var(--drift, 0px)), -96px) scale(2.8); }
+}
+
+/* ===== the dot: it locks on while the tip approaches, and ignites on contact ===== */
+.mai-school-dot::before,
+.mai-school-dot::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* aiming reticle */
+.mai-school-dot::before {
+    inset: -9px;
+    border: 1px solid rgba(255, 170, 90, .9);
+    opacity: 0;
+    transform: scale(2);
+    transition: opacity .25s ease, transform .35s cubic-bezier(.2, .9, .3, 1);
+}
+
+.mai-school-dot.is-aimed::before {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.mai-school-dot.is-lit::before {
+    opacity: 0;
+    transform: scale(1);
+}
+
+/* ignition burst, runs once each time the dot lights */
+.mai-school-dot::after {
+    inset: -4px;
+    background: radial-gradient(circle, rgba(255, 244, 214, .95), rgba(255, 120, 30, 0) 70%);
+    opacity: 0;
+}
+
+.mai-school-dot.is-lit::after {
+    animation: maiDotIgnite .8s ease-out;
+}
+
+@keyframes maiDotIgnite {
+    0%   { opacity: 1; transform: scale(.6); }
+    100% { opacity: 0; transform: scale(4.2); }
 }
 
 @media (max-width: 800px) {
@@ -776,7 +811,18 @@ select {
 
 @media (prefers-reduced-motion: reduce) {
     .mai-school-line.is-drawing::before,
-    .mai-school-line.is-drawing .mai-smoke {
+    .mai-school-line.is-drawing .mai-smoke,
+    .mai-school-dot.is-lit::after,
+    .mai-school-card.is-fired,
+    .mai-school-card.is-fired::before,
+    .mai-school-card.is-fired .mai-school-sparks i,
+    .mai-fav-fan.is-fanned .mai-fav-float {
         animation: none;
+    }
+
+    .mai-school-flip,
+    .mai-fav-flip,
+    .mai-fav-card {
+        transition-duration: .01s;
     }
 }

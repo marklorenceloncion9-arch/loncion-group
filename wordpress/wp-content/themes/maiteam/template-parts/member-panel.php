@@ -53,6 +53,17 @@ $home    = home_url('/');
             </ul>
         </div>
 
+        <?php if (!empty($member['skills']) && is_array($member['skills'])) : ?>
+            <div class="mai-member-skills">
+                <p class="mai-eyebrow">SKILLS</p>
+                <ul class="mai-skill-list">
+                    <?php foreach ($member['skills'] as $skill) : ?>
+                        <li><?php echo esc_html($skill); ?></li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
+        <?php endif; ?>
+
         <div class="mai-member-dreams">
             <p class="mai-eyebrow">CAREER OBJECTIVES</p>
             <p><?php echo esc_html($member['dreams']); ?></p>
@@ -90,32 +101,40 @@ $home    = home_url('/');
                     <p class="mai-school-when"><?php echo esc_html($label); ?></p>
                     <div class="mai-school-rail" aria-hidden="true"><span class="mai-school-dot"></span></div>
                     <div class="mai-school-body">
-                        <div class="mai-school-logo<?php echo $logo !== '' ? ' has-photo' : ''; ?>">
-                            <?php if ($logo !== '') : ?>
-                                <img src="<?php echo esc_url($logo); ?>" alt="">
-                            <?php elseif ($key === 'elementary') : ?>
-                                <svg viewBox="0 0 64 64">
-                                    <path d="M8 30 L32 12 L56 30" fill="none" stroke="currentColor" stroke-width="2.4"/>
-                                    <rect x="16" y="30" width="32" height="22" fill="none" stroke="currentColor" stroke-width="2.4"/>
-                                    <rect x="28" y="38" width="8" height="14" fill="none" stroke="currentColor" stroke-width="2.2"/>
-                                    <circle cx="46" cy="18" r="4" fill="currentColor"/>
-                                </svg>
-                            <?php elseif ($key === 'high_school') : ?>
-                                <svg viewBox="0 0 64 64">
-                                    <path d="M10 28 H54 L32 12 Z" fill="none" stroke="currentColor" stroke-width="2.4"/>
-                                    <rect x="14" y="28" width="36" height="24" fill="none" stroke="currentColor" stroke-width="2.4"/>
-                                    <rect x="22" y="34" width="7" height="8" fill="none" stroke="currentColor" stroke-width="1.8"/>
-                                    <rect x="35" y="34" width="7" height="8" fill="none" stroke="currentColor" stroke-width="1.8"/>
-                                    <rect x="28" y="40" width="8" height="12" fill="none" stroke="currentColor" stroke-width="1.8"/>
-                                </svg>
-                            <?php else : ?>
-                                <svg viewBox="0 0 64 64">
-                                    <path d="M8 28 L32 16 L56 28 L32 40 Z" fill="none" stroke="currentColor" stroke-width="2.4"/>
-                                    <path d="M20 34 V46 C24 50 40 50 44 46 V34" fill="none" stroke="currentColor" stroke-width="2.2"/>
-                                    <path d="M56 28 V42" stroke="currentColor" stroke-width="2.2"/>
-                                    <circle cx="56" cy="44" r="2.4" fill="currentColor"/>
-                                </svg>
-                            <?php endif; ?>
+                        <div class="mai-school-card<?php echo $logo !== '' ? ' has-photo' : ''; ?>">
+                            <span class="mai-school-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                            <div class="mai-school-flip">
+                                <div class="mai-school-face mai-school-back" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24"><path d="M12 2c.9 3.8 5.2 5.7 5.2 10.6A5.2 5.2 0 0 1 12 18a5.2 5.2 0 0 1-5.2-5.4c0-2 .9-3.4 2-4.4.2 1.6.9 2.4 1.9 2.6C10.4 8.2 10.6 5 12 2z"/></svg>
+                                </div>
+                                <div class="mai-school-face mai-school-front">
+                                    <?php if ($logo !== '') : ?>
+                                        <img src="<?php echo esc_url($logo); ?>" alt="<?php echo esc_attr($place); ?> logo">
+                                    <?php elseif ($key === 'elementary') : ?>
+                                        <svg viewBox="0 0 64 64">
+                                            <path d="M8 30 L32 12 L56 30" fill="none" stroke="currentColor" stroke-width="2.4"/>
+                                            <rect x="16" y="30" width="32" height="22" fill="none" stroke="currentColor" stroke-width="2.4"/>
+                                            <rect x="28" y="38" width="8" height="14" fill="none" stroke="currentColor" stroke-width="2.2"/>
+                                            <circle cx="46" cy="18" r="4" fill="currentColor"/>
+                                        </svg>
+                                    <?php elseif ($key === 'high_school') : ?>
+                                        <svg viewBox="0 0 64 64">
+                                            <path d="M10 28 H54 L32 12 Z" fill="none" stroke="currentColor" stroke-width="2.4"/>
+                                            <rect x="14" y="28" width="36" height="24" fill="none" stroke="currentColor" stroke-width="2.4"/>
+                                            <rect x="22" y="34" width="7" height="8" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                                            <rect x="35" y="34" width="7" height="8" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                                            <rect x="28" y="40" width="8" height="12" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                                        </svg>
+                                    <?php else : ?>
+                                        <svg viewBox="0 0 64 64">
+                                            <path d="M8 28 L32 16 L56 28 L32 40 Z" fill="none" stroke="currentColor" stroke-width="2.4"/>
+                                            <path d="M20 34 V46 C24 50 40 50 44 46 V34" fill="none" stroke="currentColor" stroke-width="2.2"/>
+                                            <path d="M56 28 V42" stroke="currentColor" stroke-width="2.2"/>
+                                            <circle cx="56" cy="44" r="2.4" fill="currentColor"/>
+                                        </svg>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
                         </div>
                         <h3><?php echo $place !== '' ? esc_html($place) : 'Add school name'; ?></h3>
                     </div>
@@ -130,22 +149,42 @@ $home    = home_url('/');
 
         <div class="mai-fav-fan" data-count="<?php echo count($member['favorites']); ?>">
             <?php foreach ($member['favorites'] as $index => $favorite) : ?>
-                <figure class="mai-fav-card" style="--i: <?php echo (int) $index; ?>;" data-index="<?php echo (int) $index; ?>">
-                    <img src="<?php echo esc_url($favorite['src']); ?>" alt="<?php echo esc_attr($favorite['label']); ?>">
-                    <figcaption>
-                        <span><?php echo esc_html($favorite['label']); ?></span>
-                        <button
-                            type="button"
-                            class="mai-heart"
-                            data-heart="<?php echo esc_attr($slug . '-' . $index); ?>"
-                            aria-pressed="false"
-                            aria-label="Like <?php echo esc_attr($favorite['label']); ?>"
-                        >
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M12 21s-6.7-4.35-9.33-8.22C.7 9.7 2.05 6 5.5 6c1.9 0 3.17 1.12 3.9 2.2C10.13 7.12 11.4 6 13.3 6c3.45 0 4.8 3.7 2.83 6.78C18.7 16.65 12 21 12 21z"/>
-                            </svg>
-                        </button>
-                    </figcaption>
+                <figure
+                    class="mai-fav-card"
+                    style="--i: <?php echo (int) $index; ?>;"
+                    data-index="<?php echo (int) $index; ?>"
+                    tabindex="0"
+                    role="button"
+                    aria-pressed="false"
+                    aria-label="<?php echo esc_attr($favorite['label']); ?> - tap to fire"
+                >
+                    <span class="mai-fav-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                    <div class="mai-fav-float">
+                        <div class="mai-fav-flip">
+                            <div class="mai-fav-face mai-fav-front">
+                                <img src="<?php echo esc_url($favorite['src']); ?>" alt="<?php echo esc_attr($favorite['label']); ?>">
+                                <figcaption>
+                                    <span class="mai-fav-label"><?php echo esc_html($favorite['label']); ?></span>
+                                    <button
+                                        type="button"
+                                        class="mai-heart"
+                                        data-heart="<?php echo esc_attr($slug . '-' . $index); ?>"
+                                        aria-pressed="false"
+                                        aria-label="Like <?php echo esc_attr($favorite['label']); ?>"
+                                    >
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M12 21s-6.7-4.35-9.33-8.22C.7 9.7 2.05 6 5.5 6c1.9 0 3.17 1.12 3.9 2.2C10.13 7.12 11.4 6 13.3 6c3.45 0 4.8 3.7 2.83 6.78C18.7 16.65 12 21 12 21z"/>
+                                        </svg>
+                                    </button>
+                                </figcaption>
+                            </div>
+                            <div class="mai-fav-face mai-fav-back" aria-hidden="true">
+                                <svg class="mai-fav-flame" viewBox="0 0 24 24"><path d="M12 2c.9 3.8 5.2 5.7 5.2 10.6A5.2 5.2 0 0 1 12 18a5.2 5.2 0 0 1-5.2-5.4c0-2 .9-3.4 2-4.4.2 1.6.9 2.4 1.9 2.6C10.4 8.2 10.6 5 12 2z"/></svg>
+                                <b class="mai-fav-num"><?php echo str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT); ?> / <?php echo str_pad((string) count($member['favorites']), 2, '0', STR_PAD_LEFT); ?></b>
+                                <em class="mai-fav-tip">tap to fire</em>
+                            </div>
+                        </div>
+                    </div>
                 </figure>
             <?php endforeach; ?>
         </div>
