@@ -34,11 +34,27 @@ function maiteam_enqueue_assets() {
         true
     );
 
+    // Projects: scroll-driven 3D card stack
+    wp_enqueue_style(
+        'maiteam-projects-stack',
+        get_template_directory_uri() . '/assets/css/projects-stack.css',
+        array('maiteam-main'),
+        '1.0'
+    );
+
+    wp_enqueue_script(
+        'maiteam-projects-stack',
+        get_template_directory_uri() . '/assets/js/projects-stack.js',
+        array(),
+        '1.0',
+        true
+    );
+
     wp_enqueue_script(
         'maiteam-main',
         get_template_directory_uri() . '/assets/js/main.js',
         array(),
-        '7.60',
+        '7.61',
         true
     );
 

@@ -1,0 +1,66 @@
+@property --k1{syntax:'<number>';inherits:false;initial-value:0}
+@property --k2{syntax:'<number>';inherits:false;initial-value:0}
+@property --k3{syntax:'<number>';inherits:false;initial-value:0}
+@property --k4{syntax:'<number>';inherits:false;initial-value:0}
+@property --k5{syntax:'<number>';inherits:false;initial-value:0}
+@property --k6{syntax:'<number>';inherits:false;initial-value:0}
+@property --k7{syntax:'<number>';inherits:false;initial-value:0}
+@property --k8{syntax:'<number>';inherits:false;initial-value:0}
+.nstage{container-type:inline-size;position:relative;width:100vw;max-width:1500px;margin:6px 0 0 calc(50% - min(50vw,750px));aspect-ratio:3/2;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.nstage .nph{position:absolute;inset:0;background:url(../img/night-path.jpg) center/100% 100% no-repeat}
+.nstage .ndark{filter:brightness(.2) saturate(.55) contrast(1.15) hue-rotate(-6deg)}
+.nstage .nlit{
+ -webkit-mask-image:
+  radial-gradient(circle at 42.5% 19%,#000,rgba(0,0,0,.75) calc(var(--k1)*100cqw*.4),transparent calc(var(--k1)*100cqw)),
+  radial-gradient(circle at 42% 86%,#000,rgba(0,0,0,.7) calc(var(--k2)*100cqw*.4),transparent calc(var(--k2)*100cqw)),
+  radial-gradient(circle at 57.4% 34%,#000,rgba(0,0,0,.75) calc(var(--k3)*100cqw*.4),transparent calc(var(--k3)*100cqw)),
+  radial-gradient(circle at 68% 74%,#000,rgba(0,0,0,.7) calc(var(--k4)*100cqw*.4),transparent calc(var(--k4)*100cqw)),
+  radial-gradient(circle at 64% 41%,#000,rgba(0,0,0,.75) calc(var(--k5)*100cqw*.4),transparent calc(var(--k5)*100cqw)),
+  radial-gradient(circle at 67.5% 44.8%,#000,rgba(0,0,0,.75) calc(var(--k6)*100cqw*.4),transparent calc(var(--k6)*100cqw)),
+  radial-gradient(circle at 69.6% 47%,#000,rgba(0,0,0,.75) calc(var(--k7)*100cqw*.4),transparent calc(var(--k7)*100cqw)),
+  radial-gradient(circle at 73% 58%,#000,rgba(0,0,0,.7) calc(var(--k8)*100cqw*.4),transparent calc(var(--k8)*100cqw));
+ mask-image:
+  radial-gradient(circle at 42.5% 19%,#000,rgba(0,0,0,.75) calc(var(--k1)*100cqw*.4),transparent calc(var(--k1)*100cqw)),
+  radial-gradient(circle at 42% 86%,#000,rgba(0,0,0,.7) calc(var(--k2)*100cqw*.4),transparent calc(var(--k2)*100cqw)),
+  radial-gradient(circle at 57.4% 34%,#000,rgba(0,0,0,.75) calc(var(--k3)*100cqw*.4),transparent calc(var(--k3)*100cqw)),
+  radial-gradient(circle at 68% 74%,#000,rgba(0,0,0,.7) calc(var(--k4)*100cqw*.4),transparent calc(var(--k4)*100cqw)),
+  radial-gradient(circle at 64% 41%,#000,rgba(0,0,0,.75) calc(var(--k5)*100cqw*.4),transparent calc(var(--k5)*100cqw)),
+  radial-gradient(circle at 67.5% 44.8%,#000,rgba(0,0,0,.75) calc(var(--k6)*100cqw*.4),transparent calc(var(--k6)*100cqw)),
+  radial-gradient(circle at 69.6% 47%,#000,rgba(0,0,0,.75) calc(var(--k7)*100cqw*.4),transparent calc(var(--k7)*100cqw)),
+  radial-gradient(circle at 73% 58%,#000,rgba(0,0,0,.7) calc(var(--k8)*100cqw*.4),transparent calc(var(--k8)*100cqw));
+ transition:--k1 2.6s ease,--k2 3s ease,--k3 2.6s ease,--k4 3s ease,--k5 2.6s ease,--k6 2.6s ease,--k7 2.6s ease,--k8 3s ease}
+.nstage.l1 .nlit{--k1:.22;--k2:.36}.nstage.l2 .nlit{--k3:.15;--k4:.17}.nstage.l3 .nlit{--k5:.09}.nstage.l4 .nlit{--k6:.07}.nstage.l5 .nlit{--k7:.06;--k8:.1}
+.nstage::before,.nstage::after{content:"";position:absolute;left:0;right:0;z-index:3;pointer-events:none}
+.nstage::before{top:0;height:14%;background:linear-gradient(var(--mai-night-bg),transparent)}
+.nstage::after{bottom:0;height:22%;background:linear-gradient(transparent,var(--mai-night-bg))}
+/* bulb bloom */
+.nbl{position:absolute;width:var(--s);aspect-ratio:1;left:calc(var(--x) - var(--s)/2);top:calc(var(--y) - var(--s)/2);border-radius:50%;opacity:0;z-index:2;pointer-events:none;mix-blend-mode:screen;
+ background:radial-gradient(circle,#fff 0 6%,rgba(255,248,215,.75) 12%,rgba(255,240,190,.22) 38%,transparent 68%),
+ linear-gradient(0deg,transparent 46%,rgba(255,255,255,.55) 50%,transparent 54%),linear-gradient(90deg,transparent 47%,rgba(255,255,255,.35) 50%,transparent 53%)}
+.nbl.on{animation:np-flick 1.3s forwards}
+@keyframes np-flick{0%{opacity:0}8%{opacity:.9}16%{opacity:.05}30%{opacity:1}40%{opacity:.25}55%{opacity:.9}70%,100%{opacity:1}}
+/* mafia */
+.nmafia{position:absolute;z-index:4;left:calc(25% - 4.2cqw);bottom:11%;width:8.4cqw;aspect-ratio:160/400;filter:brightness(.7);transition:filter 2.2s}
+.nstage.l1 .nmafia{filter:brightness(2.1) contrast(1.05)}
+.nmafia svg{width:100%;height:100%;overflow:visible}
+.nsmoke{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;mix-blend-mode:screen}
+
+/* ===== Night Path projects (scoped to .mai-night) ===== */
+.mai-night{--mai-night-bg:#08090d;overflow:hidden;position:relative}
+.mai-night .mai-projects-heading{position:relative;z-index:6;margin-bottom:0}
+.mai-night-switch{margin-top:22px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.07);color:#fff;padding:11px 26px;border-radius:40px;cursor:pointer;font-size:15px;font-family:inherit;transition:.4s}
+.mai-night-switch:hover{background:rgba(255,255,255,.18)}
+.mai-night.is-lit .mai-night-switch{border-color:#ffe6a0;box-shadow:0 0 22px rgba(255,230,160,.4)}
+.mai-night-cards{position:relative;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);gap:26px;max-width:1180px;margin:-7vw auto 0;padding:0 0 10px}
+.mai-night-card{display:flex;flex-direction:column;margin:0;padding:0;border:0;background:transparent;color:#fff;text-align:left;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(26px) scale(.96);filter:blur(7px);transition:opacity 1.8s ease,transform 1.8s ease,filter 1.8s ease}
+.mai-night-card.is-shown{opacity:1;pointer-events:auto;transform:none;filter:none}
+.mai-night-card .mai-project-shot,.mai-night-card .mai-project-coming{height:auto;aspect-ratio:16/10;border-radius:20px;box-shadow:0 0 40px rgba(255,236,180,.12),0 14px 34px rgba(0,0,0,.7)}
+.mai-night-card.is-mobile .mai-project-shot img{height:100%;width:auto}
+.mai-night-card .mai-project-coming{gap:6px;padding:12px}
+.mai-night-card .mai-project-coming strong{font-size:clamp(20px,2.2vw,28px)}
+.mai-night-card .mai-project-coming span:last-child{font-size:12px;max-width:200px;line-height:1.4}
+.mai-night-card .mai-project-caption{margin-top:12px}
+.mai-night-card .mai-project-caption strong{font-size:21px}
+@media(max-width:900px){.mai-night-cards{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.mai-night-cards{grid-template-columns:1fr;margin-top:-4vw}}
+@media(prefers-reduced-motion:reduce){.mai-night *{transition-duration:.01s!important;animation-duration:.01s!important}}
