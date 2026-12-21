@@ -6753,3 +6753,16 @@ body.mai-contact-open {
     }
     ing { margin-bottom: 32px; }
 }
+
+/* Touch scrolling: team cards and member pages must never trap a swipe */
+.mai-id-card,
+.mai-card-wrap,
+.mai-hanger {
+    touch-action: pan-y;
+}
+
+.mai-member-overlay {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+}
