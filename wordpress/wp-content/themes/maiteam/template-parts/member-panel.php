@@ -53,6 +53,20 @@ $home    = home_url('/');
             </ul>
         </div>
 
+        <?php if (!empty($member['about'])) : ?>
+            <div class="mai-member-dreams mai-member-about">
+                <p class="mai-eyebrow">ABOUT ME</p>
+                <?php foreach ($member['about'] as $paragraph) : ?>
+                    <p><?php echo esc_html($paragraph); ?></p>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
+
+        <div class="mai-member-dreams">
+            <p class="mai-eyebrow">CAREER OBJECTIVES</p>
+            <p><?php echo esc_html($member['dreams']); ?></p>
+        </div>
+
         <?php if (!empty($member['skills']) && is_array($member['skills'])) : ?>
             <div class="mai-member-skills">
                 <p class="mai-eyebrow">SKILLS</p>
@@ -63,11 +77,6 @@ $home    = home_url('/');
                 </ul>
             </div>
         <?php endif; ?>
-
-        <div class="mai-member-dreams">
-            <p class="mai-eyebrow">CAREER OBJECTIVES</p>
-            <p><?php echo esc_html($member['dreams']); ?></p>
-        </div>
     </section>
 
     <section class="mai-member-section mai-school-section" id="<?php echo esc_attr($school_id); ?>">

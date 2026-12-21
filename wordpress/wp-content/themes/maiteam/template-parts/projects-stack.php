@@ -105,7 +105,10 @@ $total = count($projects);
                     $number    = sprintf('%02d', $index + 1);
                 ?>
                     <li class="mai-stack-card is-<?php echo esc_attr($project['kind']); ?>" data-index="<?php echo (int) $index; ?>">
-                        <article class="mai-stack-face">
+                        <article class="mai-stack-face" tabindex="0" role="button"
+                            data-title="<?php echo esc_attr($project['title']); ?>"
+                            data-text="<?php echo esc_attr($project['description']); ?>"
+                            data-image="<?php echo esc_url($project['image'] ?? ''); ?>">
 
                             <div class="mai-stack-media"<?php echo $has_image ? ' style="--ms-shot:url(' . esc_url($project['image']) . ')"' : ''; ?>>
                                 <?php if ($has_image) : ?>
@@ -152,3 +155,47 @@ $total = count($projects);
     </div>
 
 </section>
+
+<dialog class="mai-project-dialog" id="mai-project-dialog" aria-labelledby="mai-project-title">
+    <button type="button" data-close>Close</button>
+    <img src="" alt="">
+    <h3 id="mai-project-title"></h3>
+    <p></p>
+</dialog>
+
+<style>
+.mai-stack-face{cursor:pointer}
+.mai-project-dialog button{display:inline-block;margin-top:14px;padding:10px 22px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:#1b1d25;color:#fff;font:700 14px Arial,Helvetica,sans-serif;cursor:pointer;text-decoration:none}
+.mai-project-dialog{width:min(720px,92vw);max-height:88vh;overflow:auto;padding:24px;border:1px solid rgba(255,255,255,.15);border-radius:16px;background:#12141a;color:#fff;font-family:Arial,Helvetica,sans-serif;text-align:center}
+.mai-project-dialog::backdrop{background:rgba(0,0,0,.8)}
+.mai-project-dialog img{display:block;max-width:100%;max-height:55vh;margin:16px auto}
+.mai-project-dialog p{line-height:1.7;color:#ececec}
+.mai-project-dialog [hidden]{display:none}
+</style>
+
+<script>
+(function () {
+    var box = document.getElementById('mai-project-dialog');
+    document.querySelectorAll('.mai-stack-face').forEach(function (card) {
+        function open() {
+            var img = box.querySelector('img');
+            img.src = card.dataset.image;
+            img.alt = card.dataset.title;
+            img.hidden = !card.dataset.image;
+            box.querySelector('h3').textContent = card.dataset.title;
+            box.querySelector('p').textContent = card.dataset.text;
+            box.showModal();
+        }
+        card.addEventListener('click', open);
+        card.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                open();
+            }
+        });
+    });
+    box.addEventListener('click', function (e) {
+        if (e.target === box || e.target.hasAttribute('data-close')) box.close();
+    });
+})();
+</script>

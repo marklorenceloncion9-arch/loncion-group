@@ -37,6 +37,10 @@ $contact_href = $is_member ? home_url('/#contact') : '#contact';
             </i></span>
         </a>
 
+        <button type="button" class="mai-burger" aria-label="Menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+
         <nav class="mai-navigation" aria-label="Primary">
             <a href="<?php echo esc_url($home_href); ?>"<?php echo $is_member ? '' : ' class="is-active"'; ?>>Home</a>
             <a href="<?php echo esc_url($about_href); ?>">About Us</a>
@@ -48,3 +52,23 @@ $contact_href = $is_member ? home_url('/#contact') : '#contact';
     </div>
 
 </header>
+
+<script>
+(function () {
+    var header = document.querySelector('.mai-header');
+    var burger = header.querySelector('.mai-burger');
+    function set(open) {
+        header.classList.toggle('is-menu-open', open);
+        burger.setAttribute('aria-expanded', open);
+    }
+    burger.addEventListener('click', function () {
+        set(!header.classList.contains('is-menu-open'));
+    });
+    header.querySelectorAll('.mai-navigation a').forEach(function (a) {
+        a.addEventListener('click', function () { set(false); });
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') set(false);
+    });
+})();
+</script>
